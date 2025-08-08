@@ -24,3 +24,39 @@ This repository is a demonstration of how to poll and route arbitrary GPIO input
 
 > This project is not affiliated with Sega, Konami, or CHUNITHM in any way.
 > It is provided purely for educational purposes.
+
+## Getting Started
+
+### Prerequisites
+
+- A Raspberry Pi 3 or later
+- A Linux distribution with kernel GPIO support (e.g., Raspberry Pi OS, Ubuntu, Fedora, etc.)
+- Rust toolchain installed (use `rustup` for easy management)
+- `cross` for cross-compilation if building on a non-Raspberry Pi system
+
+### Building
+
+This project has Justfile scripts for cross-compiling to AArch64, which can be used to build the project for Raspberry Pi devices. You may also build it directly on the Raspberry Pi itself, if you wish to wait.
+
+To build the project, run:
+
+```bash
+just build-release
+```
+
+This will compile the project in release mode, optimizing for performance.
+
+You may also directly push the code to your Raspberry Pi and run it there:
+
+```bash
+just deploy-release
+```
+
+This will copy the compiled binary to `/tmp/brokenithm-plus` on your Raspberry Pi, assuming you have SSH access set up.
+
+Create an .env file in the root directory of the project with the following content:
+
+```env
+DEST_IP=<your_raspberry_pi_ip>
+DEPLOY_USER=<your_username>
+```
